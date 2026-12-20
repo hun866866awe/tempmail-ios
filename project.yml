@@ -1,0 +1,34 @@
+name: TempMail
+options:
+  bundleIdPrefix: com.naidan
+  deploymentTarget:
+    iOS: "14.0"
+targets:
+  TempMail:
+    type: application
+    platform: iOS
+    sources:
+      - path: TempMail
+    info:
+      path: TempMail/Info.plist
+      properties:
+        CFBundleDisplayName: 临时邮箱
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsArbitraryLoadsInWebContent: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.naidan.tempmail
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"

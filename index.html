@@ -1,0 +1,209 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>临时邮箱</title><style>:root{--bg:#f5f5f5;--card:#fff;--text:#111;--muted:#777;--border:#ddd;--soft:#f0f0f0;--btn:#111;--btnText:#fff;--light:#eee}html[data-theme=dark]{--bg:#111;--card:#1c1c1e;--text:#f5f5f5;--muted:#aaa;--border:#333;--soft:#2c2c2e;--btn:#f5f5f5;--btnText:#111;--light:#2c2c2e}*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);padding:16px 16px 96px;transition:background .2s,color .2s}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px auto;max-width:640px}button{background:var(--btn);color:var(--btnText);border:0;border-radius:18px;padding:12px 16px;margin:4px;cursor:pointer}button.light{background:var(--light);color:var(--text)}input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:18px;margin:6px 0;font-size:16px;background:var(--card);color:var(--text)}label{font-size:13px;color:var(--muted)}.addr{font-size:18px;word-break:break-all;background:var(--soft);border-radius:18px;padding:14px}.msg,.hist{border:1px solid var(--border);border-radius:18px;padding:12px;margin:8px 0;cursor:pointer}.hist{display:flex;justify-content:space-between;align-items:center;gap:8px}.hist b{word-break:break-all}.code{font-size:28px;font-weight:700;letter-spacing:4px}small{color:var(--muted)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.top{display:flex;justify-content:space-between;align-items:center}.check{display:flex;align-items:center;gap:8px;margin:10px 0}.check input{width:auto;margin:0}.card{box-shadow:0 8px 28px rgba(0,0,0,.06)}h2,h3{letter-spacing:.02em}.addr{border:1px dashed var(--border);font-weight:600}.msg:active,.hist:active{transform:scale(.99)}button:active{opacity:.75}.bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(360px,calc(100% - 48px));display:flex;justify-content:space-around;align-items:center;padding:10px 18px;background:var(--card);border:1px solid var(--border);border-radius:999px;box-shadow:0 10px 32px rgba(0,0,0,.14);z-index:50}.bottomNav button{position:relative;flex:0 0 56px;width:56px;height:44px;margin:0;padding:0;border-radius:999px;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}.bottomNav button svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bottomNav button.active{color:var(--text)}.bottomNav button.active svg{stroke-width:2.2}.bottomNav button.active::after{content:'';position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--text);transform:translateX(-50%)}.bottomNav button:active{opacity:.55}.modalMask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:100}.modalMask.show{display:flex}.modalBox{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px;width:min(420px,100%);box-shadow:0 18px 48px rgba(0,0,0,.25)}.modalBox h3{margin:0 0 10px}.modalBox p{margin:0 0 8px;word-break:break-all;line-height:1.55;white-space:pre-line}.modalBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.modalBtns button{margin:0;min-width:92px}.badge{display:inline-block;background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--muted)}.histWrap{position:relative;overflow:hidden;border-radius:18px;margin:8px 0;background:#e53935}.histDel{position:absolute;right:0;top:0;bottom:0;width:76px;margin:0;padding:0;border-radius:0;background:#e53935;color:#fff;font-size:16px}.hist{position:relative;z-index:1;background:var(--card);margin:0;display:block;transition:transform .18s ease;touch-action:pan-y}.histHead{display:flex;justify-content:space-between;align-items:center;gap:10px}.histHead>div{min-width:0}.chev{flex:0 0 auto;font-size:14px;color:var(--muted);transition:transform .18s}.histWrap.open .chev{transform:rotate(180deg)}.histBody{border-top:1px solid var(--border);margin-top:12px;padding-top:10px}.smallBtn{padding:7px 12px;font-size:13px}.histDetail{white-space:pre-wrap;word-break:break-word;border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+/* v2.3 动效与UI优化 */
+*{-webkit-tap-highlight-color:transparent}
+body{transition:background .3s ease,color .3s ease}
+.card{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+button{transition:transform .12s ease,opacity .15s ease,background .25s ease,color .25s ease;will-change:transform}
+button:active{transform:scale(.95);opacity:.85}
+input,select{transition:border-color .2s ease,box-shadow .2s ease,background .3s ease,color .3s ease;outline:none}
+input:focus,select:focus{border-color:var(--muted);box-shadow:0 0 0 3px var(--soft)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pageIn{animation:pageIn .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg{animation:fadeSlide .35s cubic-bezier(.22,1,.36,1) both;transition:transform .15s ease,background .25s ease,border-color .25s ease}
+.msg:active{transform:scale(.98)}
+.histBody{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .34s cubic-bezier(.22,1,.36,1),opacity .25s ease,margin .34s ease,padding .34s ease;margin-top:0;padding-top:0;border-top:1px solid transparent}
+.histWrap.open .histBody{grid-template-rows:1fr;opacity:1;margin-top:12px;padding-top:10px;border-top-color:var(--border)}
+.histInner{overflow:hidden;min-height:0}
+.chev{display:inline-block;transition:transform .34s cubic-bezier(.22,1,.36,1),color .2s ease}
+.histWrap.open .chev{transform:rotate(180deg)}
+.hist{transition:transform .28s cubic-bezier(.22,1,.36,1),background .3s ease}
+.histHead{transition:opacity .15s ease}.histHead:active{opacity:.6}
+.modalMask{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s}
+.modalMask.show{opacity:1;visibility:visible;pointer-events:auto}
+.modalBox{transform:translateY(14px) scale(.97);opacity:0;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.modalMask.show .modalBox{transform:none;opacity:1}
+.bottomNav button svg{transition:transform .25s cubic-bezier(.34,1.56,.64,1),color .2s ease}
+.bottomNav button.active svg{transform:translateY(-2px) scale(1.1)}
+.bottomNav button::after{content:'';position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--text);transform:translateX(-50%) scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bottomNav button.active::after{transform:translateX(-50%) scale(1)}
+.bottomNav button:active{transform:scale(.92);opacity:1}
+@keyframes detailIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.detailIn{animation:detailIn .3s ease both}
+.addr{transition:background .3s ease,border-color .3s ease}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.loading{opacity:.55;transition:opacity .2s ease}
+.setRow{background:var(--soft);border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin:10px 0;transition:background .3s ease,border-color .3s ease}
+.setRow label{font-size:15px;color:var(--text);font-weight:600;display:block}
+.setRow small{display:block;margin-top:3px;line-height:1.45}
+.setRow select{margin:10px 0 2px;background:var(--card)}
+.setSwitch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.switch{appearance:none;-webkit-appearance:none;width:52px;height:32px;flex:0 0 52px;border-radius:999px;background:var(--border);position:relative;cursor:pointer;transition:background .25s ease;margin:0}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .28s cubic-bezier(.34,1.4,.64,1)}
+.switch:checked{background:var(--text)}
+.switch:checked::after{transform:translateX(20px)}
+#setSaved{opacity:0;transition:opacity .3s ease;color:var(--muted);font-size:13px;min-height:18px}
+#setSaved.show{opacity:1}
+.badge{transition:background .3s ease,color .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="card page-mail"><div class="top"><h2>临时邮箱</h2><button class="light" id="themeBtn" onclick="toggleTheme()">深色</button></div><p><small><span class="badge">纯净无广告</span> <span class="badge">5个接口</span> <span class="badge">收验证码</span></small></p>
+<label>选择接口</label><select id="iface" onchange="loadDomains()">
+<option value="mailtm">mail.tm</option><option value="guerrilla">GuerrillaMail</option><option value="plus">TempMail.plus</option><option value="maildrop">Maildrop</option><option value="kitten">InboxKitten</option></select>
+<label>自定义前缀（留空随机）</label><div class="row"><input id="prefix" placeholder="例如 naidan123"><button class="light" onclick="randPrefix()">随机前缀</button></div>
+<label>选择后缀域名</label><select id="domain"></select>
+<div class="addr" id="addr">点生成地址</div>
+<button onclick="gen()">生成新地址</button><button class="light" onclick="copyAddr()">复制</button><button class="light" onclick="refresh()">刷新收件箱</button><button class="light" onclick="saveLocal()">保存本地长期使用</button><p id="status"></p></div>
+<div class="card page-mail"><h3>收件箱</h3><div id="list">暂无</div></div>
+<div class="card page-mail" id="detailCard" style="display:none"><h3>邮件内容</h3><div id="codeBox"></div><div id="detail" style="white-space:pre-wrap;word-break:break-word"></div></div>
+<div class="card page-history" style="display:none"><div class="top"><h3>历史使用</h3><button class="light smallBtn" onclick="clearHistory()">清空</button></div><div id="history">暂无</div></div>
+<div class="card page-settings" style="display:none"><h3>设置</h3>
+<div class="setRow"><label>外观</label><small>手动切换浅色 / 深色，不跟随系统</small><select id="setTheme" onchange="saveSettings()"><option value="light">浅色</option><option value="dark">深色</option></select></div>
+<div class="setRow"><label>自动刷新间隔</label><small>收件箱自动检查新邮件的频率</small><select id="setRefresh" onchange="saveSettings()"><option value="0">关闭</option><option value="5">5 秒</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select></div>
+<div class="setRow"><label>默认接口</label><small>打开应用时默认选中的临时邮箱接口</small><select id="setIface" onchange="saveSettings()"><option value="mailtm">mail.tm</option><option value="guerrilla">GuerrillaMail</option><option value="plus">TempMail.plus</option><option value="maildrop">Maildrop</option><option value="kitten">InboxKitten</option></select></div>
+<div class="setRow setSwitch"><div><label>自动复制验证码</label><small>打开邮件时自动复制提取到的验证码</small></div><input type="checkbox" class="switch" id="setCodeCopy" onchange="saveSettings()"></div>
+<p id="setSaved">已保存</p><p><small>设置和历史只存在本机。</small></p></div>
+<div class="modalMask" id="modalMask"><div class="modalBox" role="dialog" aria-modal="true"><h3 id="modalTitle"></h3><p id="modalBody"></p><p><small id="modalSub"></small></p><div class="modalBtns"><button class="light" id="modalCancel">取消</button><button id="modalOk">确认</button></div></div></div>
+<nav class="bottomNav" aria-label="主导航"><button id="nav-mail" class="active" aria-label="邮箱" title="邮箱" onclick="showPage('mail')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></button><button id="nav-history" aria-label="历史" title="历史" onclick="showPage('history')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5A9 9 0 1 1 3 13"/><path d="M3 4v5h5"/><path d="M12 8v4.5l3 2"/></svg></button><button id="nav-settings" aria-label="设置" title="设置" onclick="showPage('settings')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.1a1.8 1.8 0 0 1 3.4 0l.4 1.7 1.6-.6a1.8 1.8 0 0 1 2.4 2.4l-.6 1.6 1.7.4a1.8 1.8 0 0 1 0 3.4l-1.7.4.6 1.6a1.8 1.8 0 0 1-2.4 2.4l-1.6-.6-.4 1.7a1.8 1.8 0 0 1-3.4 0l-.4-1.7-1.6.6a1.8 1.8 0 0 1-2.4-2.4l.6-1.6-1.7-.4a1.8 1.8 0 0 1 0-3.4l1.7-.4-.6-1.6A1.8 1.8 0 0 1 8.3 5.2l1.6.6.4-1.7Z"/><circle cx="12" cy="12" r="3"/></svg></button></nav>
+<script>
+let token='',address='',sid='',curIface='',curList=[],curPage='mail',histAddress='',histToken='',histSid='',histIface='',curHistList=[],expandedIdx=-1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(s){$('status').textContent=s}
+let settings=Object.assign({theme:'light',refresh:15,iface:'mailtm',codeCopy:false},JSON.parse(localStorage.getItem('tm_settings')||'{}'));settings.theme=settings.theme==='dark'?'dark':'light';
+let refreshTimer=null;
+function showPage(page){if(page===curPage&&document.querySelector('.page-'+page).style.display!=='none')return;curPage=page;['mail','history','settings'].forEach(x=>{document.querySelectorAll('.page-'+x).forEach(el=>{let hide=(el.id==='detailCard'&&!$('detail').textContent);el.style.display=(x===page&&!hide)?'':'none';if(x===page&&!hide){el.classList.remove('pageIn');void el.offsetWidth;el.classList.add('pageIn')}});$('nav-'+x).classList.toggle('active',x===page)});if(page==='history'){renderHistory();if(expandedIdx>=0&&histAddress)refreshHistory()}window.scrollTo({top:0,behavior:'smooth'})}
+function applyTheme(){let dark=settings.theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('themeBtn').textContent=dark?'浅色':'深色'}
+function toggleTheme(){settings.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';$('setTheme').value=settings.theme;saveSettings(false)}
+function startTimer(){clearInterval(refreshTimer);let sec=+settings.refresh;if(sec>0)refreshTimer=setInterval(()=>{if(curPage==='history'&&expandedIdx>=0&&histAddress)refreshHistory();else if(address)refresh()},sec*1000)}
+function saveSettings(switchIface=true){settings={theme:$('setTheme').value==='dark'?'dark':'light',refresh:+$('setRefresh').value,iface:$('setIface').value,codeCopy:$('setCodeCopy').checked};localStorage.setItem('tm_settings',JSON.stringify(settings));applyTheme();startTimer();if(switchIface&&$('iface').value!==settings.iface){$('iface').value=settings.iface;loadDomains()}status('设置已保存');let sv=$('setSaved');if(sv){sv.classList.add('show');clearTimeout(sv._t);sv._t=setTimeout(()=>sv.classList.remove('show'),1600)}}
+function getHistory(){try{return JSON.parse(localStorage.getItem('tm_history')||'[]')}catch(e){return[]}}
+function addHistory(){if(!address)return;let h=getHistory().filter(x=>x.address!==address);h.unshift({address,iface:curIface||$('iface').value,token,sid,time:Date.now()});localStorage.setItem('tm_history',JSON.stringify(h.slice(0,50)));renderHistory()}
+function saveLocal(){if(!address){status('先生成地址，再保存');return}let existed=getHistory().some(x=>x.address===address);addHistory();localStorage.setItem('tm3',JSON.stringify({address,token,sid,iface:curIface||$('iface').value}));status(existed?'这个地址已在历史中，已更新':'已保存本地长期使用，可在历史里复用')}
+function renderHistory(){let h=getHistory();$('history').innerHTML=h.length?h.map((x,i)=>`<div class="histWrap${i===expandedIdx?' open':''}" id="hw-${i}"><button class="histDel" onclick="delHistory(${i})">删除</button><div class="hist" id="hist-${i}" ontouchstart="swipeStart(event,${i})" ontouchmove="swipeMove(event,${i})" ontouchend="swipeEnd(event,${i})"><div class="histHead" onclick="toggleHist(${i})"><div><b>${esc(x.address)}</b><br><small>${esc(IFACE_NAMES[x.iface]||x.iface)} · ${new Date(x.time).toLocaleString()}</small></div><span class="chev">▼</span></div><div class="histBody" id="hb-${i}"><div class="histInner"><div class="addr">${esc(x.address)}</div><button class="light" onclick="copyHistAddr()">复制</button><button class="light" onclick="refreshHistory()">刷新收件箱</button><p id="hstatus-${i}"></p><h3>收件箱</h3><div id="hlist-${i}">暂无邮件</div><div class="histDetail" id="hdetail-${i}" style="display:none"><div id="hcode-${i}"></div><div id="htext-${i}" style="white-space:pre-wrap;word-break:break-word"></div></div></div></div></div></div>`).join(''):'暂无'}
+let swipe={i:-1,x:0,y:0,dx:0,open:-1,suppress:false};
+function closeSwipe(except=-1){document.querySelectorAll('.hist').forEach(el=>el.style.transform='');if(swipe.open!==except)swipe.open=-1}
+function swipeStart(e,i){let t=e.touches[0];swipe.i=i;swipe.x=t.clientX;swipe.y=t.clientY;swipe.dx=0;swipe.suppress=false;if(swipe.open!==i)closeSwipe(i)}
+function swipeMove(e,i){if(swipe.i!==i)return;let t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;swipe.dx=dx;let el=$('hist-'+i);if(!el)return;el.style.transition='none';if(Math.abs(dx)>Math.abs(dy)&&dx<-8){swipe.suppress=true;el.style.transform='translateX('+Math.max(dx,-76)+'px)'}else if(swipe.open===i&&dx>8){swipe.suppress=true;el.style.transform='translateX('+Math.min(0,-76+dx)+'px)'}}
+function swipeEnd(e,i){let el=$('hist-'+i);if(!el)return;el.style.transition='';if(swipe.open!==i&&swipe.dx<-40){el.style.transform='translateX(-76px)';swipe.open=i;swipe.suppress=true}else if(swipe.open===i&&swipe.dx>30){el.style.transform='';swipe.open=-1;swipe.suppress=true}else if(swipe.open!==i){el.style.transform=''}else{el.style.transform='translateX(-76px)'}swipe.i=-1}
+async function toggleHist(i){if(swipe.suppress){swipe.suppress=false;return}if(swipe.open===i){closeSwipe();return}if(expandedIdx===i){let w=$('hw-'+i);if(w)w.classList.remove('open');expandedIdx=-1;histAddress='';curHistList=[];return}await reuseHistory(i)}
+const IFACE_NAMES={mailtm:'mail.tm',guerrilla:'GuerrillaMail',plus:'TempMail.plus',maildrop:'Maildrop',kitten:'InboxKitten'};
+let modalResolve=null;
+function showDialog(title,body,sub='',okText='确认',cancelText='取消'){$('modalTitle').textContent=title;$('modalBody').textContent=body;$('modalSub').textContent=sub;$('modalOk').textContent=okText;$('modalCancel').textContent=cancelText;$('modalCancel').style.display=cancelText?'':'none';$('modalMask').classList.add('show');return new Promise(r=>{modalResolve=r})}
+function closeDialog(v){$('modalMask').classList.remove('show');if(modalResolve){let r=modalResolve;modalResolve=null;r(v)}}
+$('modalOk').onclick=()=>closeDialog(true);
+$('modalCancel').onclick=()=>closeDialog(false);
+$('modalMask').addEventListener('click',e=>{if(e.target.id==='modalMask')closeDialog(false)});
+async function fetchT(url,opt={}){let c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{return await fetch(url,Object.assign({},opt,{signal:c.signal}))}catch(e){throw new Error(e.name==='AbortError'?'接口连接超时':('网络连接失败：'+e.message))}finally{clearTimeout(t)}}
+function errHint(e){let m=String((e&&e.message)||e||'');if(/超时|AbortError/i.test(m))return '原因：接口连接超时（15秒没响应）。可能需要代理，或换个接口再试，并检查网络。';if(/Failed to fetch|NetworkError|网络|Load failed/i.test(m))return '原因：连不上接口（网络被挡或接口宕机）。可能需要代理，或换个接口再试，并检查网络。';if(/占用|已存在|422|409/.test(m))return '原因：前缀可能被占用，换个前缀或换接口。';if(/401|403|登录已失效|过期/.test(m))return '原因：登录已失效或账号过期，这个地址可能已报废。';return '原因：'+m+'。可检查网络、开代理或换个接口再试。'}
+async function validateReuse(x){
+ let addr=x.address||'',parts=addr.split('@'),prefix=parts[0]||'',dom=parts[1]||'';
+ if(!prefix||!dom)throw new Error('历史地址格式不完整');
+ if(x.iface==='mailtm'){
+  if(x.token){try{let r=await fetchT('https://api.mail.tm/messages',{headers:{Authorization:'Bearer '+x.token}});if(r.ok)return{token:x.token,sid:''}}catch(e){if(/超时|网络/.test(e.message))throw e}}
+  let r=await fetchT('https://api.mail.tm/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:addr,password:'Naidan123!'})});
+  let t=await r.json().catch(()=>({}));
+  if(r.ok&&t.token)return{token:t.token,sid:''};
+  throw new Error('登录已失效，重新登录失败，账号可能已过期或密码已变更');
+ }
+ if(x.iface==='guerrilla'){
+  if(x.sid){try{let r=await fetchT(`https://api.guerrillamail.com/ajax.php?f=check_email&seq=0&sid_token=${encodeURIComponent(x.sid)}`);let d=await r.json().catch(()=>null);if(r.ok&&d&&Array.isArray(d.list))return{token:'',sid:x.sid}}catch(e){if(/超时|网络/.test(e.message))throw e}}
+  let g=await(await fetchT('https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en')).json().catch(()=>null);
+  if(!g||!g.sid_token)throw new Error('接口无法创建新会话');
+  let s=await(await fetchT(`https://api.guerrillamail.com/ajax.php?f=set_email_user&email_user=${encodeURIComponent(prefix)}&lang=en&site=${encodeURIComponent(dom)}&in=&sid_token=${encodeURIComponent(g.sid_token)}`)).json().catch(()=>null);
+  if(s&&s.email_addr&&s.email_addr.toLowerCase()===addr.toLowerCase())return{token:'',sid:g.sid_token};
+  throw new Error('该前缀或域名已被占用，接口拒绝恢复这个地址');
+ }
+ if(x.iface==='plus'){
+  let r=await fetchT(`https://tempmail.plus/api/mails?email=${encodeURIComponent(addr)}&limit=20&epin=`);
+  let d=await r.json().catch(()=>null);
+  if(!r.ok||!d||d.result===false)throw new Error('接口返回错误（'+r.status+'），无法读取这个地址的收件箱');
+  return{token:'',sid:''};
+ }
+ if(x.iface==='maildrop'){
+  let r=await fetchT('https://api.maildrop.cc/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:`query{inbox(mailbox:"${prefix.replace(/"/g,'')}"){id}}`})});
+  let d=await r.json().catch(()=>null);
+  if(!r.ok||!d||d.errors)throw new Error('接口返回错误（'+r.status+'），无法读取这个地址的收件箱');
+  return{token:'',sid:''};
+ }
+ if(x.iface==='kitten'){
+  let r=await fetchT(`https://inboxkitten.com/api/v1/mail/list?recipient=${encodeURIComponent(prefix)}`);
+  let d=await r.json().catch(()=>null);
+  if(!r.ok||!Array.isArray(d))throw new Error('接口返回错误（'+r.status+'），无法读取这个地址的收件箱');
+  return{token:'',sid:''};
+ }
+ throw new Error('未知接口，无法恢复会话');
+}
+let reuseSeq=0;
+async function reuseHistory(i){
+ let x=getHistory()[i];if(!x)return;let seq=++reuseSeq;
+ expandedIdx=i;histAddress=x.address;histIface=x.iface;histToken=x.token||'';histSid=x.sid||'';curHistList=[];swipe.open=-1;renderHistory();let st0=$('hstatus-'+i);if(st0)st0.textContent='正在连接…';let hl0=$('hlist-'+i);if(hl0)hl0.classList.add('loading');
+ let name=IFACE_NAMES[x.iface]||x.iface||'未知接口';
+ let restored;
+ try{restored=await validateReuse(x)}
+ catch(e){if(seq!==reuseSeq)return;let w=$('hw-'+i);if(w)w.classList.remove('open');expandedIdx=-1;histAddress='';let net=/超时|网络|Failed to fetch/i.test(e.message||'');if(net){await showDialog('连接失败，先别删',x.address,'接口：'+name+'\n'+errHint(e),'知道了','');return}let del=await showDialog('此邮件已报废/连接失败，建议删除',x.address,'接口：'+name+'\n'+errHint(e)+'\n建议删除这条历史。','删除','确定');if(del)delHistory(i);return}
+ address=x.address;token=restored.token||'';sid=restored.sid||'';curIface=x.iface;
+ histAddress=address;histToken=token;histSid=sid;histIface=x.iface;curHistList=[];expandedIdx=i;swipe.open=-1;
+ $('iface').value=x.iface;$('addr').textContent=address;
+ let parts=address.split('@');$('prefix').value=parts[0]||'';
+ {loadDomains().then(()=>{if(parts[1])$('domain').value=parts[1]});localStorage.setItem('tm3',JSON.stringify({address,token,sid,iface:x.iface}))}
+ let h=getHistory();if(h[i]){h[i].token=token;h[i].sid=sid;localStorage.setItem('tm_history',JSON.stringify(h))}
+ if(seq!==reuseSeq)return;
+ let st=$('hstatus-'+i);if(st)st.textContent='正在刷新…';
+ refreshHistory();
+}
+function delHistory(i){let h=getHistory();h.splice(i,1);localStorage.setItem('tm_history',JSON.stringify(h));if(expandedIdx===i){expandedIdx=-1;histAddress='';curHistList=[]}else if(expandedIdx>i)expandedIdx--;swipe.open=-1;renderHistory()}
+function clearHistory(){if(confirm('清空全部历史地址？')){localStorage.setItem('tm_history','[]');expandedIdx=-1;histAddress='';curHistList=[];renderHistory()}}
+
+async function fetchList(f,addr,tk,sd){
+ if(f==='mailtm'){let r=await(await fetchT('https://api.mail.tm/messages',{headers:{Authorization:'Bearer '+tk}})).json();return (r['hydra:member']||[]).map(m=>({id:m.id,subject:m.subject,from:m.from&&m.from.address,intro:m.intro}))}
+ if(f==='guerrilla'){let r=await(await fetchT(`https://api.guerrillamail.com/ajax.php?f=check_email&seq=0&sid_token=${sd}`)).json();return (r.list||[]).map(m=>({id:m.mail_id,subject:m.mail_subject,from:m.mail_from,intro:m.mail_excerpt}))}
+ if(f==='plus'){let r=await(await fetchT(`https://tempmail.plus/api/mails?email=${encodeURIComponent(addr)}&limit=20&epin=`)).json();return (r.mail_list||[]).map(m=>({id:m.mail_id,subject:m.subject,from:m.from_mail||m.from,intro:m.text||''}))}
+ if(f==='maildrop'){let box=addr.split('@')[0];let r=await(await fetchT('https://api.maildrop.cc/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:`query{inbox(mailbox:"${box}"){id headerfrom subject date}}`})})).json();return ((r.data||{}).inbox||[]).map(m=>({id:m.id,subject:m.subject,from:m.headerfrom,intro:m.date||''}))}
+ if(f==='kitten'){let box=addr.split('@')[0];let r=await(await fetchT(`https://inboxkitten.com/api/v1/mail/list?recipient=${encodeURIComponent(box)}`)).json();return (Array.isArray(r)?r:[]).filter(m=>!m.recipient||m.recipient===addr).map(m=>({id:m.storage&&m.storage.key,region:m.storage&&m.storage.region,subject:m.message&&m.message.headers&&m.message.headers.subject,from:m.message&&m.message.headers&&m.message.headers.from,intro:''}))}
+ return[]}
+async function fetchDetail(f,m,addr,tk,sd){
+ if(f==='mailtm'){let d=await(await fetchT('https://api.mail.tm/messages/'+m.id,{headers:{Authorization:'Bearer '+tk}})).json();return d.text||(d.html||[]).join(' ').replace(/<[^>]+>/g,' ')}
+ if(f==='guerrilla'){let d=await(await fetchT(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${m.id}&sid_token=${sd}`)).json();return (d.mail_body||'').replace(/<[^>]+>/g,' ')}
+ if(f==='plus'){let d=await(await fetchT(`https://tempmail.plus/api/mails/${m.id}?email=${encodeURIComponent(addr)}&epin=`)).json();return d.text||d.html||JSON.stringify(d)}
+ if(f==='maildrop'){let box=addr.split('@')[0];let r=await(await fetchT('https://api.maildrop.cc/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:`query{message(mailbox:"${box}",id:"${m.id}"){subject headerfrom data html}}`})})).json();let d=(r.data||{}).message||{};return (d.html||d.data||'').replace(/<[^>]+>/g,' ')}
+ if(f==='kitten'){let t=await(await fetchT(`https://inboxkitten.com/api/v1/mail/getHtml?region=${encodeURIComponent(m.region||'us-east4')}&key=${encodeURIComponent(m.id)}`)).text();return t.replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ')}
+ return''}
+function copyHistAddr(){if(histAddress)navigator.clipboard.writeText(histAddress);let st=$('hstatus-'+expandedIdx);if(st)st.textContent='已复制'}
+async function refreshHistory(){if(!histAddress||expandedIdx<0)return;let i=expandedIdx,st=$('hstatus-'+i),list=$('hlist-'+i);if(!st||!list)return;st.textContent='刷新中…';try{curHistList=await fetchList(histIface,histAddress,histToken,histSid);list.innerHTML=curHistList.length?curHistList.map((m,j)=>`<div class="msg" style="animation-delay:${j*45}ms" onclick="viewHistIdx(${j})"><b>${esc(m.subject||'(无主题)')}</b><br><small>${esc(m.from||'')}</small><br>${esc(m.intro||'')}</div>`).join(''):'暂无邮件';st.textContent='共 '+curHistList.length+' 封';list.classList.remove('loading')}catch(e){list.classList.remove('loading');st.textContent='刷新失败。'+errHint(e)}}
+async function viewHistIdx(j){let m=curHistList[j],i=expandedIdx;try{let text=String(await fetchDetail(histIface,m,histAddress,histToken,histSid)||'');let code=(text.match(/\b\d{4,8}\b/)||[])[0];let box=$('hdetail-'+i);box.style.display='block';box.classList.remove('detailIn');void box.offsetWidth;box.classList.add('detailIn');$('hcode-'+i).innerHTML=code?`<div class="code">${code}</div><button onclick="navigator.clipboard.writeText('${code}')">复制验证码</button>`:'';if(code&&settings.codeCopy)navigator.clipboard.writeText(code).catch(()=>{});$('htext-'+i).textContent=text;box.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){let st=$('hstatus-'+i);if(st)st.textContent='打开失败。'+errHint(e)}}
+
+function randPrefix(){$('prefix').value='naidan'+Math.random().toString(36).slice(2,9)}
+const DOMAINS={mailtm:['euploading.com'],guerrilla:['guerrillamailblock.com','guerrillamail.com','guerrillamail.net','guerrillamail.org','spam4.me','grr.la','sharklasers.com'],plus:['mailto.plus','fexpost.com','fexbox.org','mailbox.in.ua','rover.info','inpwa.com'],maildrop:['maildrop.cc'],kitten:['inboxkitten.com']};
+async function loadDomains(){let f=$('iface').value;
+ if(f==='mailtm'){$('domain').innerHTML='<option>加载中…</option>';try{let d=await(await fetchT('https://api.mail.tm/domains')).json();$('domain').innerHTML=d['hydra:member'].map(x=>`<option>${esc(x.domain)}</option>`).join('')}catch(e){$('domain').innerHTML='<option>euploading.com</option>';status('域名加载失败，已用默认域名。'+errHint(e))}}
+ else $('domain').innerHTML=DOMAINS[f].map(x=>`<option>${x}</option>`).join('')}
+async function gen(){status('生成中…');let f=$('iface').value,prefix=($('prefix').value.trim()||('naidan'+Math.random().toString(36).slice(2,9))).replace(/[^a-zA-Z0-9._-]/g,''),dom=$('domain').value;
+ try{
+  token='';sid='';curIface=f;
+  if(f==='mailtm'){address=prefix+'@'+dom;let pw='Naidan123!';await fetchT('https://api.mail.tm/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address,password:pw})});let t=await(await fetchT('https://api.mail.tm/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address,password:pw})})).json();if(!t.token){status('生成失败。'+errHint(new Error('前缀可能被占用')));return}token=t.token}
+  else if(f==='guerrilla'){let g=await(await fetchT('https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en')).json();sid=g.sid_token;let s=await(await fetchT(`https://api.guerrillamail.com/ajax.php?f=set_email_user&email_user=${encodeURIComponent(prefix)}&lang=en&site=${encodeURIComponent(dom)}&in=&sid_token=${sid}`)).json();address=s.email_addr||(prefix+'@'+dom)}
+  else address=prefix+'@'+dom;
+  $('addr').textContent=address;status('已生成（未保存，点“保存本地长期使用”才进历史）');refresh();
+ }catch(e){status('生成失败。'+errHint(e))}}
+function copyAddr(){if(address)navigator.clipboard.writeText(address);status('已复制')}
+function render(list){curList=list;$('list').innerHTML=list.length?list.map((m,i)=>`<div class="msg" style="animation-delay:${i*45}ms" onclick="viewIdx(${i})"><b>${esc(m.subject||'(无主题)')}</b><br><small>${esc(m.from||'')}</small><br>${esc(m.intro||'')}</div>`).join(''):'暂无邮件';status('共 '+list.length+' 封')}
+async function refresh(){let f=$('iface').value;
+ if(!address){let s=localStorage.getItem('tm3');if(s){let o=JSON.parse(s);address=o.address;token=o.token;sid=o.sid;curIface=o.iface;$('iface').value=o.iface;f=o.iface;$('addr').textContent=address;await loadDomains()}else{status('先生成');return}}
+ try{
+  if(f==='mailtm'){let r=await(await fetchT('https://api.mail.tm/messages',{headers:{Authorization:'Bearer '+token}})).json();render((r['hydra:member']||[]).map(m=>({id:m.id,subject:m.subject,from:m.from&&m.from.address,intro:m.intro})))}
+  else if(f==='guerrilla'){let r=await(await fetchT(`https://api.guerrillamail.com/ajax.php?f=check_email&seq=0&sid_token=${sid}`)).json();render((r.list||[]).map(m=>({id:m.mail_id,subject:m.mail_subject,from:m.mail_from,intro:m.mail_excerpt})))}
+  else if(f==='plus'){let r=await(await fetchT(`https://tempmail.plus/api/mails?email=${encodeURIComponent(address)}&limit=20&epin=`)).json();render((r.mail_list||[]).map(m=>({id:m.mail_id,subject:m.subject,from:m.from_mail||m.from,intro:m.text||''})))}
+  else if(f==='maildrop'){let box=address.split('@')[0];let r=await(await fetchT('https://api.maildrop.cc/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:`query{inbox(mailbox:"${box}"){id headerfrom subject date}}`})})).json();render(((r.data||{}).inbox||[]).map(m=>({id:m.id,subject:m.subject,from:m.headerfrom,intro:m.date||''})))}
+  else if(f==='kitten'){let box=address.split('@')[0];let r=await(await fetchT(`https://inboxkitten.com/api/v1/mail/list?recipient=${encodeURIComponent(box)}`)).json();render((Array.isArray(r)?r:[]).filter(m=>!m.recipient||m.recipient===address).map(m=>({id:m.storage&&m.storage.key,region:m.storage&&m.storage.region,subject:m.message&&m.message.headers&&m.message.headers.subject,from:m.message&&m.message.headers&&m.message.headers.from,intro:''})))}
+ }catch(e){status('刷新失败。'+errHint(e))}}
+function showDetail(text){text=String(text||'');let code=(text.match(/\b\d{4,8}\b/)||[])[0];$('detailCard').style.display='block';$('codeBox').innerHTML=code?`<div class="code">${code}</div><button onclick="navigator.clipboard.writeText('${code}')">复制验证码</button>`:'';if(code&&settings.codeCopy)navigator.clipboard.writeText(code).catch(()=>{});$('detail').textContent=text;$('detailCard').classList.remove('detailIn');void $('detailCard').offsetWidth;$('detailCard').classList.add('detailIn');$('detailCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+async function viewIdx(i){let m=curList[i],f=$('iface').value;try{
+ if(f==='mailtm'){let d=await(await fetchT('https://api.mail.tm/messages/'+m.id,{headers:{Authorization:'Bearer '+token}})).json();showDetail(d.text||(d.html||[]).join(' ').replace(/<[^>]+>/g,' '))}
+ else if(f==='guerrilla'){let d=await(await fetchT(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${m.id}&sid_token=${sid}`)).json();showDetail((d.mail_body||'').replace(/<[^>]+>/g,' '))}
+ else if(f==='plus'){let d=await(await fetchT(`https://tempmail.plus/api/mails/${m.id}?email=${encodeURIComponent(address)}&epin=`)).json();showDetail(d.text||d.html||JSON.stringify(d))}
+ else if(f==='maildrop'){let box=address.split('@')[0];let r=await(await fetchT('https://api.maildrop.cc/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:`query{message(mailbox:"${box}",id:"${m.id}"){subject headerfrom data html}}`})})).json();let d=(r.data||{}).message||{};showDetail((d.html||d.data||'').replace(/<[^>]+>/g,' '))}
+ else if(f==='kitten'){let t=await(await fetchT(`https://inboxkitten.com/api/v1/mail/getHtml?region=${encodeURIComponent(m.region||'us-east4')}&key=${encodeURIComponent(m.id)}`)).text();showDetail(t.replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' '))}
+}catch(e){status('打开失败。'+errHint(e))}}
+$('setTheme').value=settings.theme;$('setRefresh').value=String(settings.refresh);$('setIface').value=settings.iface;$('setCodeCopy').checked=!!settings.codeCopy;$('iface').value=settings.iface;applyTheme();renderHistory();loadDomains();startTimer();
+</script></body></html>
