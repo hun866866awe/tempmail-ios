@@ -8,7 +8,7 @@
 
 ### 下载
 
-- 📱 Android APK v1.0.1：[临时邮箱-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/临时邮箱-v1.0.1.apk)
+- 📱 Android APK v1.0.1：[RuowuTempMail-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/RuowuTempMail-v1.0.1.apk)
 - 🍎 iOS IPA（GitHub Actions 产物 TempMail-IPA，352 KB）：[Build iOS IPA #6](https://github.com/hun866866awe/tempmail-ios/actions/runs/50695102813)
   - 说明：Actions artifact 需登录 GitHub 下载且有保存期限；IPA 为未签名包，需自行签名/侧载安装。
 
@@ -34,7 +34,7 @@
 
 ### 下載
 
-- 📱 Android APK v1.0.1：[临时邮箱-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/临时邮箱-v1.0.1.apk)
+- 📱 Android APK v1.0.1：[RuowuTempMail-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/RuowuTempMail-v1.0.1.apk)
 - 🍎 iOS IPA（TempMail-IPA）：[Build iOS IPA #6](https://github.com/hun866866awe/tempmail-ios/actions/runs/50695102813)（需登入 GitHub；未簽名，需自行簽名/側載）
 
 ### 功能
@@ -47,7 +47,7 @@ Ruowu Temp Mail is a clean, ad-free disposable email app. Generate a temporary a
 
 ### Download
 
-- 📱 Android APK v1.0.1: [临时邮箱-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/临时邮箱-v1.0.1.apk)
+- 📱 Android APK v1.0.1: [RuowuTempMail-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/RuowuTempMail-v1.0.1.apk)
 - 🍎 iOS IPA (GitHub Actions artifact TempMail-IPA, 352 KB): [Build iOS IPA #6](https://github.com/hun866866awe/tempmail-ios/actions/runs/50695102813)
   - Note: downloading Actions artifacts requires a GitHub sign-in and artifacts expire; the IPA is unsigned and must be signed/sideloaded by yourself.
 
@@ -67,7 +67,7 @@ Ruowu Temp Mail is a clean, ad-free disposable email app. Generate a temporary a
 
 ### ダウンロード
 
-- 📱 Android APK v1.0.1：[临时邮箱-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/临时邮箱-v1.0.1.apk)
+- 📱 Android APK v1.0.1：[RuowuTempMail-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/RuowuTempMail-v1.0.1.apk)
 - 🍎 iOS IPA（TempMail-IPA）：[Build iOS IPA #6](https://github.com/hun866866awe/tempmail-ios/actions/runs/50695102813)（GitHub ログインが必要、未署名のため自己署名/サイドロードが必要）
 
 ### 機能
@@ -80,7 +80,7 @@ Ruowu Temp Mail is a clean, ad-free disposable email app. Generate a temporary a
 
 ### 다운로드
 
-- 📱 Android APK v1.0.1: [临时邮箱-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/临时邮箱-v1.0.1.apk)
+- 📱 Android APK v1.0.1: [RuowuTempMail-v1.0.1.apk](https://github.com/hun866866awe/tempmail-ios/releases/download/v1.0.1/RuowuTempMail-v1.0.1.apk)
 - 🍎 iOS IPA(TempMail-IPA): [Build iOS IPA #6](https://github.com/hun866866awe/tempmail-ios/actions/runs/50695102813) (GitHub 로그인 필요, 미서명 IPA로 직접 서명/사이드로드 필요)
 
 ### 기능
